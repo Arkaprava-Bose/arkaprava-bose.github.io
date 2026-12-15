@@ -56,3 +56,27 @@ details .meta { margin:7px 0; }
 .experience-heading .meta { white-space:nowrap; }
 .experience .affiliation { color:var(--accent); font: 0.9rem/1.5 system-ui,sans-serif; }
 .experience-body > p:last-child { font-size:0.95rem; }
+
+.gallery {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 24px) / 3);
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+}
+.gallery figure {
+    margin: 0;
+    scroll-snap-align: start;
+}
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 4px;
+}
+@media (max-width: 600px) {
+    .gallery { grid-auto-columns: 75%; }
+}
